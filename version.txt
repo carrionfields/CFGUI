@@ -1,0 +1,21 @@
+1.5.2
+12/20/2026
+
+1.5.2 added:
+Updates now come from mudlet-cdn.carrionfields.net instead of GitHub, so update checks work again.
+Fixed an error shown while downloading an update.
+The guihelp command now works even if the help file can't be downloaded.
+Update checks ignore stray spaces/line endings in the version file.
+
+
+1.5.1a added:
+Fixes an issue where arrow keys on some keyboards entered directions or "scan" commands instead of scrolling back through the command buffer.
+
+Scan commands now use alt+keypad direction instead of shift+keypad direction.
+
+1.5.1 added:
+- A new Theran Calendar app has been added to the Main Menu!
+- Add and remove note entries to characters's info cards. Use the info command in the Mudlet skin to check it out!
+- Other assorted bug fixes and improvements
+
+Report issues or request features on Discord or email immrahsael@gmail.com
