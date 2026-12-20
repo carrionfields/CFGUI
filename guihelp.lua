@@ -1,4 +1,4 @@
---Updated 8/7/2024
+--Updated 12/20/2026
 function guiHelp(helpselect)
   if helpselect == nil then
     helpselect = "menu"
@@ -13,13 +13,13 @@ Syntax: <white>var<gray> to see and manage existing variables
 	<white>var <steel_blue><variable name> <value>
 	<white>@<variable name> <value> <gray>	
 
-<white><b>Variables</b><gray> are special words that can be set to stand for another for use in <white><b>aliases</b><gray> (which are detailed in guihelp 3).
+<white><b>Variables</b><gray> are special words that can be set to stand for another for use in <white><b>aliases</b><gray> (which are detailed in guihelp 2).
 			
 For example, you might set the variable <steel_blue>@food<gray> to 'chicken', or <steel_blue>@target<gray> to the name of the person you're trying to kill.  This makes your aliases more flexible and multifunctional.
 
-Some of the variables are "default variables," which are recommended and used throughout your interface.  In the bar at the bottom of your screen, you will see six boxes labeled <white>Target, Action, Ally, Aid, Mainhand, <gray>and<white> Offhand.<gray> These are important variables to set, so they're listed in a place where you can always see them.  
+Some of the variables are "default variables," which are recommended and used throughout your interface.  In the bar at the bottom of your screen, you will see four of them listed: <white>Target, Action, Ally, <gray>and<white> Aid.<gray> These are important variables to set, so they're listed in a place where you can always see them.  
 
-On the right side of your screen, there is also an alias and variable window, which displays all of your set aliases and variables for your convenience.
+The <white>Aliases<gray> and <white>Variables<gray> windows, opened from the Main Menu, display all of your set aliases and variables for your convenience.
 
 If one of your variables refers to an item, we recommend that you use the in-game <white>KEYWORD<gray> command and copy all of the keywords, encased in single-quotes (example: 'whole chicken') into your variable to avoid accidentally using the wrong item.
 
@@ -32,7 +32,7 @@ elseif helpselect == '2' or helpselect == 'alias' then
   
 <gray>Syntax: <white>alias<gray> to see and manage existing aliases
 	<white>alias <pattern> <full command> <gray>to create or modify an alias
-        <white>alias remove <pattern><gray> to delete a single alias
+        <white>alias remove <number><gray> to delete a single alias (the number is shown in the <white>alias<gray> list)
         <white>alias clear_yes<gray> to delete all aliases
         
 	<gray>Special characters: <MediumSeaGreen>#<white> = <gray>Your input, <steel_blue>@<white> = <gray>Variable, <OrangeRed>;<white> = <gray>Split
@@ -71,7 +71,7 @@ Example 4:
   )
   cechoLink(
     "<DodgerBlue>The Carrion Fields Official Discord channel!\n",
-    [[openURL("https://discord.gg/tK8Q5px"]],
+    [[openWebPage("https://discord.gg/uy9rHGz")]],
     "Carrion Fields Official Discord",
     true
   )
@@ -114,12 +114,13 @@ elseif helpselect == '5' then
   
 Syntax: <white>setprompt<gray>
 	<white>setprompt <arguments>
+	<white>setprompt default<gray> to return to the default prompt
 
 <gray>The gauges on the bottom console show your health, mana, movement and experience to next level based on the percentage of each. They gather those numbers from your prompt, from level-up messages, and from the SCORE command, when you use it.
 
 <gray>The <white>setprompt<gray> command fixes your prompt to work with the GUI. Typing <white><b>setprompt</b><gray> by itself will set the default Carrion Fields prompt for you. 
 			
-You can also use the <white><b>setprompt</b><gray> command to make your own prompt using the format described in the in-game HELP PROMPT. Changing the prompt using the in-game command will
+You can also use the <white><b>setprompt</b><gray> command to make your own prompt using the format described in the in-game HELP PROMPT. In this skin, the <white>prompt<gray> command does the same thing as <white>setprompt<gray>.
 
 <OrangeRed><b>*</b><white> NOTE: It is now recommended to use the new, in-game <b>'mudletmode on'</b> command initially. Setprompt should still be used to modify your prompt.
 ]]
@@ -132,12 +133,14 @@ elseif helpselect == '6' then
   
 <gray>Syntax: <white>journal <gray>to see a list of stored items
 <gray>        <white>journal <item number> <gray>to view a stored item identification
-<gray>        <white>journal remove <item number> <gray>to remove a stored item identification
+<gray>        <white>journal <item number> remove <gray>to remove a stored item identification
+<gray>        <white>journal <item number> note <text> <gray>to add a note to an entry
+<gray>        <white>journal <item number> tag <optional color> <text> <gray>to add a tag, shown next to the item's name wherever it appears
 <gray>        <white>journal <keyword> <gray>to search for a keyword, which could be any word in the stored item identification. Suggested keywords include item type, material, attack type, or affect type.
 
 The Item Journal is an automatic feature that automatically logs and stores every item that you identify.
 
-Because some methods of identification are imperfect (i.e. the lore skill), you may wish to use <white>journal remove <item number><gray> on an item before trying a more reliable method to correct any bad data.
+Because some methods of identification are imperfect (i.e. the lore skill), you may wish to use <white>journal <item number> remove<gray> on an item before trying a more reliable method to correct any bad data.
 
 ]]
   )
@@ -167,14 +170,14 @@ elseif helpselect == '8' then
   cecho(
     [[
 <white><b>Logging and The Log Theater</b><gray>
-Syntax:<white> autolog
+Syntax:<white> autolog <on/off>
        <white> log <steel_blue><filename>
        <white> searchlog <filename> <word or phrase>
 
 <gray>Examples: <white>log cabalraid<gray>
 <white>searchlog cabalraid is DEAD!!<gray>
 
-The <white>autolog<gray> command toggles automatic logging of each and every session.  Those raw logs go into the log folder and are named using a date and time code.
+The <white>autolog<gray> command turns automatic logging of each and every session on or off. You can also click the Autolog button in the Main Menu.  Those raw logs go into the log folder and are named using a date and time code.
 
 <gray>You can also use the <white>log<gray> command to start a separate log. If you enter a filename that doesn't exist, it will create it as a text file in the log folder, which can be easily accessed by clicking the 'Logs' button at the top right corner of the screen. Use <white>log off<gray> to stop logging. The <white>searchlog<gray> command will find instances of a word or set of words in a log.
 
@@ -217,7 +220,7 @@ You can create your own maps of areas that you can save and use across multiple 
 
 To get started mapping, use the <white>map basics<gray> command.
 
-<gray>Additionally, you can click the <white>World Map<gray> button to see an artistic rendering of the overworld, and the <white>Wiki Maps<gray> button to travel to an external website with unofficial, text-based maps that are updated often by the player community.
+<gray>Additionally, you can click <white>Worldmap<gray> in the Main Menu to see an artistic rendering of the overworld, and the <white>Wiki<gray> button to open the official Carrion Fields wiki.
   
 ]]
   )
@@ -227,7 +230,6 @@ To get started mapping, use the <white>map basics<gray> command.
     "https://wiki.mudlet.org/w/Manual:Technical_Manual#Mapper",
     "The Mudlet Mapping Manual"
   )
-  helpLinks()
 elseif helpselect == '11' then
   cecho(
     [[
@@ -280,7 +282,7 @@ For those of you with keypads on the right-hand side of your keyboards, we have 
 <b><white>   1              2              3<reset>
   Where          South          Down
 
-Holding shift when you press any of the above directional keys will allow you to scan in the chosen direction. For example, shift + 8 would input <white><b>"scan north"<reset>. Other special keypad keys include:
+Holding Alt when you press any of the above directional keys will allow you to scan in the chosen direction. For example, Alt + 8 would input <white><b>"scan north"<reset>. Other special keypad keys include:
 
 <b><white>+<reset>: This will input your action and target variables. For example, if your action variable is <white><b>bash<reset> and your target variable is <white><b>Rahsael<reset> then it will input "<white><b>bash Rashael<reset>".
 
@@ -292,7 +294,7 @@ Holding shift when you press any of the above directional keys will allow you to
 
 For Warriors, Ctrl + direction will input "dash <direction>" and then your action. For example given the target and action variables above, Ctrl + 4 would input "dash west bash Rahsael".
 For Shapeshifters, Ctrl + direction will input "run <direction>".
-For Conjurers, Ctrl + direction will move your familiar in the chosen direction. / or Ctrl + / will release your familiar. Ctrl + + will order your familiar to murder your "target."
+For Conjurers, Ctrl + direction will move your familiar in the chosen direction. Ctrl + / will release your familiar. Ctrl + + will order your familiar to murder your "target."
 For Rangers, Ctrl + direction will attempt to creep in that direction. / or Ctrl + / will attempt to camouflage.
 
 ]])
@@ -308,18 +310,17 @@ For more details, enter the command by itself.
  <steel_blue>* <white>buffer<gray>         - Sets the length of your scrollback buffer (default: 50,000 lines)
  <steel_blue>* <white>fontsize<gray>       - Sets fontsize of your console window. Type <white>fontsize<gray> alone for details.
  <steel_blue>* <DimGray>guisave<DimGray>        - Save the layout of your windows and tabs (Under Construction)
- <steel_blue>* <DimGray>guireset<DimGray>       - Reset your windows and tabs to default (Under Construction)
- <steel_blue>* <DimGray>guirestore<DimGray>     - Restore your gauges, buttons, channels and Main Menu windows (Under Construction)<reset>
+ <steel_blue>* <DimGray>guireset<DimGray>       - Reset your windows and tabs to default (Under Construction)<reset>
  
  UTILITY COMMANDS:
- <steel_blue>* <white>autolog<gray>        - Toggle automatic logging of every session
+ <steel_blue>* <white>autolog<gray>        - Turn automatic logging of every session on or off
  <steel_blue>* <white>showcolors<gray>     - See a list of all colors available for use in highlights and damcolor
  <steel_blue>* <white>queue<gray>          - Creates a list of commands to send; useful for notes/descs/roles/perform
  <steel_blue>* <white>delay<gray>          - Used with queue; sets time delay between sent commands
  <steel_blue>* <white>add<direction><gray> - After you look all, addeast/addwest etc. to quickly highlight exit descriptions
  
  EXTRAS:
- <steel_blue>* <white>famwindow<gray>      - For conjurers, switches familiar's views between main and familiar windows
+ <steel_blue>* <white>famwin<gray>         - For conjurers, switches familiar's views between main and familiar windows
  <steel_blue>* <white>damcolor<gray>       - Allows you to change the colors of incoming and outgoing damage
  <steel_blue>* <white>.<gray>              - Speedwalk. Ex: .2n3es would do 2 steps north, 3 east, then once south
 ]]
@@ -342,8 +343,8 @@ For more details, enter the command by itself.
     <dodger_blue>2<reset> - Aliases
     <dodger_blue>3<reset> - Highlights
 
-    <dodger_blue>5<reset> - Gauges and the 'Setprompt' Command
     <dodger_blue>4<reset> - The Friends and Enemies System
+    <dodger_blue>5<reset> - Gauges and the 'Setprompt' Command
     <dodger_blue>6<reset> - Item Journal
     <dodger_blue>7<reset> - Target Swapping
     
@@ -373,7 +374,7 @@ function helpLinks(htext, hlinktext, hurl, hcaption)
   cecho("<gray>Chat our friendly immortals and playerbase for help: ")
   cechoLink(
     "<dodger_blue>Carrion Fields Discord<gray>\n\n",
-    [[openURL("https://discord.gg/tK8Q5px"]],
+    [[openWebPage("https://discord.gg/uy9rHGz")]],
     "Carrion Fields Discord",
     true
   )
@@ -388,7 +389,7 @@ function helpLinks(htext, hlinktext, hurl, hcaption)
     cecho("<gray>" .. htext .. " ")
     cechoLink(
       "<dodger_blue>" .. hlinktext .. "\n\n",
-      [[openWebPage("https://]] .. hurl .. [[")]],
+      [[openWebPage("]] .. hurl .. [[")]],
       hcaption,
       true
     )
