@@ -1,5 +1,8 @@
-1.5.3
-12/20/2026
+1.5.4
+12/22/2026
+
+1.5.4:
+- Fixed.
 
 1.5.3:
 - Updates install automatically. No popup, no restart.
